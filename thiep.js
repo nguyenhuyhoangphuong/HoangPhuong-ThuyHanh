@@ -184,6 +184,14 @@ const nhac = bat => {
   const b = $('[data-nhac]'); if (b) { b.classList.toggle('on', !!hen); if (b.matches('.song')) b.setAttribute('aria-label', hen ? 'Tắt nhạc' : 'Bật nhạc'); else b.textContent = hen ? 'Tắt nhạc' : 'Bật nhạc'; }
 };
 
+/* ---- Ảnh tải lỗi (mạng yếu) thì tự tải lại, tối đa 5 lần ---- */
+addEventListener('error', e => {
+  const i = e.target; if (i.tagName !== 'IMG') return;
+  const goc = i.src.split('?')[0], lan = i.dataset.goc === goc ? +i.dataset.lan : 0; if (lan >= 5) return;
+  i.dataset.goc = goc; i.dataset.lan = lan + 1;
+  setTimeout(() => { if (i.src.split('?')[0] === goc) i.src = `${goc}?lan=${lan + 1}`; }, 700 * 2 ** lan);
+}, true);
+
 /* ---- Hiển thị ---- */
 let n = -1, so = 1;
 const mauTu = () => { const h = location.hash.match(/^#mau-([1-6])$/); return h ? +h[1] : null; };
@@ -236,7 +244,7 @@ hop.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') xem(vt - 1); i
 const app = $('#app');
 app.addEventListener('click', async e => {
   const q = s => e.target.closest(s); let b;
-  if (q('[data-mo]')) { document.body.classList.add('mo'); document.body.classList.remove('khoa'); nhac(true); if (n === 6) tuCuon(); }
+  if (q('[data-mo]')) { document.body.classList.add('mo'); document.body.classList.remove('khoa'); nhac(true); $$('#app img').forEach(i => i.loading = 'eager'); if (n === 6) tuCuon(); }
   else if (q('[data-xn]')) { $('.xn').showModal(); }
   else if (q('[data-dong]')) { $('.xn').close(); }
   else if (q('[data-dua]')) { $('#chuc').value = GOI_Y[goi++ % GOI_Y.length]; }
