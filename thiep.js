@@ -46,7 +46,7 @@ const themLich = () => {
   const g = D.gio && D.gio.match(/(\d+)\D+(\d+)/), z = x => String(x).padStart(2, '0'), n = NAM + THANG + NGAY;
   const sau = new Date(+NAM, THANG - 1, +NGAY + 1), n2 = sau.getFullYear() + z(sau.getMonth() + 1) + z(sau.getDate());
   const t = g ? `${n}T${z(g[1])}${g[2]}00/${n}T${z(Math.min(+g[1] + 3, 23))}${g[2]}00&ctz=Asia/Ho_Chi_Minh` : `${n}/${n2}`;
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Đám cưới ' + D.chuRe + ' & ' + D.coDau)}&dates=${t}&location=${encodeURIComponent(D.diaChi)}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((D.tenLe || 'Đám cưới') + ' ' + D.chuRe + ' & ' + D.coDau)}&dates=${t}&location=${encodeURIComponent(D.diaChi)}`;
 };
 const nutLich = `<a class="nut" href="${esc(themLich())}" target="_blank" rel="noopener">Thêm vào lịch</a>`;
 const ngayVui = (t = `Tháng ${+THANG}, ${NAM}`) => `<section class="hien giua"><h2 class="tua">${t}</h2>${lich()}<div class="hang">${nutLich}</div></section>`;
@@ -66,7 +66,7 @@ const moi = `<div class="moi"><div>Kính mời<span class="khach">${khach}</span
 /* ---- Các mẫu ---- */
 const TIM = '<svg viewBox="0 0 24 22" width="26" fill="currentColor" aria-hidden="true"><path d="M12 22C5 16 0 12 0 6.500 0 2.500 3 0 6.300 0 8.700 0 10.900 1.200 12 3.200 13.100 1.200 15.300 0 17.700 0 21 0 24 2.500 24 6.500 24 12 19 16 12 22z"/></svg>';
 const ongBa = a => { const o = a.some(x => /^Bố/.test(x)), b = a.some(x => /^Mẹ/.test(x)); return `<p>${o && b ? 'Ông Bà' : o ? 'Ông' : 'Bà'}</p>${a.map(x => `<b>${esc(x.replace(/^(Bố|Mẹ):\s*/, ''))}</b>`).join('')}`; };
-const ALBUM = [5, 1, 14, 7, 18, 15, 4, 16, 6, 9, 17, 12, 10];
+const ALBUM = [5, 1, 14, 7, 18, 15, 4, 16, 6, 17, 12, 10];
 const GOI_Y = ['Chúc hai bạn trăm năm hạnh phúc, sớm có tin vui!', 'Chúc mừng hạnh phúc! Mong hai bạn luôn thương nhau như ngày đầu.', 'Chúc cô dâu chú rể một đời bình an, đầu bạc răng long.', 'Mừng hai bạn về chung một nhà. Chúc tổ ấm mới luôn đầy tiếng cười!'];
 let goi = 0;
 const MAU = [null, {
@@ -103,7 +103,7 @@ const MAU = [null, {
   ten: 'Tiệm ảnh', ta: 'Vui và trẻ: kéo rèm buồng chụp, dải ảnh photobooth, vé mời, màu tím và cam từ bộ ảnh hoa tím.',
   bia: () => `<div class="m4c"><div class="man"></div><div class="man"></div><div class="bien"><b>${re1} &amp; ${dau1}</b><p style="margin:6px 0 16px">mời bạn vào chụp chung một tấm</p>Thân gửi<span class="khach">${khach}</span><button class="nut" data-mo>Kéo rèm</button></div></div>`,
   than: () => `<section class="m4h"><div class="a">${p1}</div><h1><span>${re}</span><br><span>${dau}</span></h1><p class="tay">${thu} ${ngayDu}, về chung một nhà!</p>${dem}</section>
-  <section class="m4s hien"><div class="dai">${nutAnh('p13')}${nutAnh('p10')}${nutAnh('p15')}<p class="tay">cười lên nào</p></div><div class="dai">${nutAnh('p18')}${nutAnh('p11')}${nutAnh('p9')}<p class="tay">thêm tấm nữa</p></div></section>
+  <section class="m4s hien"><div class="dai">${nutAnh('p13')}${nutAnh('p10')}${nutAnh('p15')}<p class="tay">cười lên nào</p></div><div class="dai">${nutAnh('p18')}${nutAnh('p11')}${nutAnh('p12')}<p class="tay">thêm tấm nữa</p></div></section>
   <section class="thu giua hien">${loiMoi}</section>
   <section class="m4d hien"><figure><div class="o">${anh('g4', re)}</div><p class="tay">${re}</p>Chú rể</figure><figure><div class="o">${anh('b4', dau)}</div><p class="tay">${dau}</p>Cô dâu</figure></section>
   <section class="ve hien"><div class="t"><b>${NGAY}</b><div>${thu}<br>Tháng ${THANG}, ${NAM}<br><small>${al}</small></div></div><div class="d"><div><small>Giờ</small><strong>${gio}</strong></div><div><small>Địa điểm</small><strong>${esc(D.diaDiem)}<br>${esc(D.diaChi)}</strong></div>${nha}</div></section>
@@ -125,7 +125,7 @@ const MAU = [null, {
   than: () => `<section class="m6h"><img class="mo1" src="img/lamo.webp" alt=""><img class="pho" src="img/pho.webp" alt=""><p class="of">The Wedding Of</p><h1><span>${re}</span><i>&amp;</i><span>${dau}</span></h1>
     <div class="khung"><div class="pol"><div class="a"><img src="img/p13.webp" alt="${re} và ${dau}"></div></div><img class="bang" src="img/bang.webp" alt=""><img class="kho" src="img/hoakho.webp" alt=""><img class="dau" src="img/dau.webp" alt=""></div></section>
   <section class="giay6 hien"><img class="la1" src="img/canhla.webp" alt=""><img class="kho1" src="img/hoakho.webp" alt=""><h2>Thông tin lễ cưới</h2>
-    <div class="hai"><div>${ongBa(D.nhaTrai)}<small>${esc(D.diaChi)}</small></div><div>${ongBa(D.nhaGai)}<small>${esc(D.diaChiNhaGai)}</small></div></div>
+    <div class="hai"><div>${ongBa(D.nhaTrai)}<small>${esc(D.diaChiNhaTrai || D.diaChi)}</small></div><div>${ongBa(D.nhaGai)}<small>${esc(D.diaChiNhaGai)}</small></div></div>
     <p class="tin">Trân trọng báo tin<br>lễ thành hôn của con chúng tôi</p><p class="ten">${re}</p><p class="vai">${esc(D.vaiChuRe)}</p><p class="va">&amp;</p><p class="ten">${dau}</p><p class="vai">${esc(D.vaiCoDau)}</p></section>
   <section class="al6 hien"><img class="mo2" src="img/lamo.webp" alt=""><h2>Album ảnh</h2><div class="vong" tabindex="0" role="group" aria-label="Album ảnh, vuốt hoặc dùng phím mũi tên">${ALBUM.map(n => nutAnh('p' + n)).join('')}</div><p class="dem6"></p></section>
   <section class="giay6 hien"><img class="la2" src="img/canhla.webp" alt=""><img class="kho2" src="img/hoakho.webp" alt=""><h2>Thông tin tiệc cưới</h2><p class="tin">Tiệc cưới sẽ diễn ra vào lúc:</p><p class="gio6">${esc(D.gio) || 'Xem trên thiệp giấy'}</p>
@@ -228,11 +228,12 @@ const ve = (k, daMo) => {
   n = k; nhac(false); so = 1;
   document.body.dataset.mau = k; document.body.className = '';
   const app = $('#app');
+  const le = s => !D.tenLe ? s : s.replace(/Lễ thành hôn/g, esc(D.tenLe)).replace(/lễ thành hôn/g, esc(D.tenLe.toLowerCase())).replace(/Thông tin lễ cưới/g, 'Thông tin ' + esc(D.tenLe.toLowerCase())).replace(/Đường đến nhà trai/g, 'Đường đến nhà gái');
   if (!k) {
     app.innerHTML = `<main class="ch"><h1>${re1} &amp; ${dau1}</h1><p>Sáu mẫu thiệp cưới online, cùng một nội dung lấy từ thiệp giấy và cùng bộ ảnh cưới. Chạm vào một mẫu để mở và lướt thử như khách mời.</p><div class="ds">${[6, 1, 2, 3, 4, 5].map(i => [MAU[i], i]).map(([m, i]) => `<a href="#mau-${i}"><div class="o"><img src="img/xem${i}.webp" alt="Xem trước mẫu ${m.ten}"></div><h2>Mẫu ${i}: ${m.ten}</h2><p>${m.ta}</p><u>Mở thử</u></a>`).join('')}</div></main>`;
     scrollTo(0, 0); return;
   }
-  app.innerHTML = `<div class="nen"></div><div class="pg">${MAU[k].than()}</div><div class="bia">${MAU[k].bia()}</div>
+  app.innerHTML = `<div class="nen"></div><div class="pg">${le(MAU[k].than())}</div><div class="bia">${le(MAU[k].bia())}</div>
     ${MAU[k].dock || '<nav class="dock"><button data-nhac>Bật nhạc</button><a href="#hoi-am" data-toi>Gửi lời chúc</a><a href="#mung" data-toi>Mừng cưới</a></nav>'}${D.mau === 0 ? '<a class="doi" href="#chon">Đổi mẫu</a>' : ''}`;
   if (daMo) document.body.classList.add('mo'); else document.body.classList.add('khoa');
   scrollTo(0, 0); MAU[k].chay?.(); taoNhac(); nhip(); loiChuc();
