@@ -431,3 +431,5 @@ body:not(.mo) .song{visibility:hidden}
 
 .giay6 .ten+.va{margin:22px 0 -8px}
 @media(max-width:767px){.m6h+.giay6{padding-bottom:96px!important}.giay6 .kho1{width:44%;bottom:-44px}}
+
+.hai h3{font:700 16px/1.4 var(--tn);text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px}

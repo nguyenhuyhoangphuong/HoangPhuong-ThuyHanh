@@ -128,7 +128,7 @@ const MAU = [null, {
   than: () => `<section class="m6h"><img class="mo1" src="img/lamo.webp" alt=""><img class="pho" src="img/pho.webp" alt=""><p class="of">The Wedding Of</p><h1><span>${t1}</span><i>&amp;</i><span>${t2}</span></h1>
     <div class="khung"><div class="pol"><div class="a"><img src="img/p13.webp" alt="${re} và ${dau}"></div></div><img class="bang" src="img/bang.webp" alt=""><img class="kho" src="img/hoakho.webp" alt=""><img class="dau" src="img/dau.webp" alt=""></div></section>
   <section class="giay6 hien"><img class="la1" src="img/canhla.webp" alt=""><img class="kho1" src="img/hoakho.webp" alt=""><h2>Thông tin lễ cưới</h2>
-    <div class="hai"><div>${ongBa(D.nhaTrai)}<small>${esc(D.diaChiNhaTrai || D.diaChi)}</small></div><div>${ongBa(D.nhaGai)}<small>${esc(D.diaChiNhaGai)}</small></div></div>
+    <div class="hai"><div><h3>Nhà trai</h3>${ongBa(D.nhaTrai)}<small>${esc(D.diaChiNhaTrai || D.diaChi)}</small></div><div><h3>Nhà gái</h3>${ongBa(D.nhaGai)}<small>${esc(D.diaChiNhaGai)}</small></div></div>
     <p class="tin">Trân trọng báo tin<br>lễ thành hôn của con chúng tôi</p><p class="ten">${t1}</p>${v1}<p class="va">&amp;</p><p class="ten">${t2}</p>${v2}</section>
   <section class="al6 hien"><img class="mo2" src="img/lamo.webp" alt=""><h2>Album ảnh</h2><div class="vong" tabindex="0" role="group" aria-label="Album ảnh, vuốt hoặc dùng phím mũi tên">${ALBUM.map(n => nutAnh('p' + n)).join('')}</div><p class="dem6"></p></section>
   <section class="giay6 hien"><img class="la2" src="img/canhla.webp" alt=""><img class="kho2" src="img/hoakho.webp" alt=""><h2>Thông tin tiệc cưới</h2><p class="tin">Tiệc cưới sẽ diễn ra vào lúc:</p><p class="gio6">${esc(D.gio) || 'Xem trên thiệp giấy'}</p>
