@@ -16,6 +16,9 @@ window.THIEP = {
   banDo: "",                      // link ghim Google Maps, nếu có thì nút Chỉ đường dùng link này
   nhaTrai: ["Mẹ: Lê Thị Lan"],
   nhaGai: ["Bố: Thăng Văn Tư", "Mẹ: Tạ Thị Lương"],
+  youtube: "u2ah9tWTkmk",         // mã video YouTube làm nhạc nền (phần sau "v=" trong link). Trống: nhạc hộp
+  tenBai: "Ordinary",
+  caSi: "Alex Warren",
   mungCuoi: { nganHang: "", soTaiKhoan: "", chuTaiKhoan: "", anhQR: "" }, // anhQR: ví dụ "img/qr.png"
   noiNhan: ""                     // link Google Apps Script nhận xác nhận và lời chúc
 };

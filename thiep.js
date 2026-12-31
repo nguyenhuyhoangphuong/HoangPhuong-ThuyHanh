@@ -124,6 +124,7 @@ const MAU = [null, {
   bia: () => `<div class="m6c">${Array.from({ length: 9 }, (_, i) => `<b class="roi" style="left:${(i * 37 + 8) % 97}%;animation-delay:-${i * 2.3}s;animation-duration:${13 + i % 4 * 3}s;scale:${.7 + i % 3 * .25}"></b>`).join('')}<div class="to"><img class="h1" src="img/hoakho.webp" alt=""><img class="h2" src="img/hoakho.webp" alt=""><button class="tm" data-mo aria-label="Mở thiệp">${TIM}</button><p class="ten">${re}<br><small>&amp;</small><br>${dau}</p><p class="vach6">❦</p><p class="n">${NGAY} tháng ${THANG}, ${NAM}</p><p class="n">Thân mời${khach === 'Quý khách' ? '' : '<br>' + khach}</p><button class="nut" data-mo>Mở thiệp</button></div></div>`,
   than: () => `<section class="m6h"><img class="mo1" src="img/lamo.webp" alt=""><img class="pho" src="img/pho.webp" alt=""><p class="of">The Wedding Of</p><h1><span>${re}</span><i>&amp;</i><span>${dau}</span></h1>
     <div class="khung"><div class="pol"><div class="a"><img src="img/p13.webp" alt="${re} và ${dau}"></div></div><img class="bang" src="img/bang.webp" alt=""><img class="kho" src="img/hoakho.webp" alt=""><img class="dau" src="img/dau.webp" alt=""></div></section>
+  ${D.youtube && !trongClaude ? `<section class="bai6 hien"><h2>${esc(D.tenBai)}</h2><p>${esc(D.caSi)}</p><div class="khungyt"><div id="yt"></div></div></section>` : ''}
   <section class="giay6 hien"><img class="la1" src="img/canhla.webp" alt=""><img class="kho1" src="img/hoakho.webp" alt=""><h2>Thông tin lễ cưới</h2>
     <div class="hai"><div>${ongBa(D.nhaTrai)}<small>${esc(D.diaChi)}</small></div><div>${ongBa(D.nhaGai)}<small>${esc(D.diaChiNhaGai)}</small></div></div>
     <p class="tin">Trân trọng báo tin<br>lễ thành hôn của con chúng tôi</p><p class="ten">${re}</p><p class="vai">${esc(D.vaiChuRe)}</p><p class="va">&amp;</p><p class="ten">${dau}</p><p class="vai">${esc(D.vaiCoDau)}</p></section>
@@ -168,7 +169,7 @@ const not = (m, t, v, d) => {
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
 };
-const nhac = bat => {
+const hopNhac = bat => {
   clearInterval(hen); hen = 0;
   if (bat) try {
     ac ??= new AudioContext(); ac.resume(); ke = ac.currentTime + .1;
@@ -181,7 +182,33 @@ const nhac = bat => {
       }
     }, 150);
   } catch { hen = 0; } else ac?.suspend();
-  const b = $('[data-nhac]'); if (b) { b.classList.toggle('on', !!hen); if (b.matches('.song')) b.setAttribute('aria-label', hen ? 'Tắt nhạc' : 'Bật nhạc'); else b.textContent = hen ? 'Tắt nhạc' : 'Bật nhạc'; }
+  nutNhac(!!hen);
+};
+const nutNhac = bat => {
+  dangHat = bat; const b = $('[data-nhac]'); if (b) { b.classList.toggle('on', bat); if (b.matches('.song')) b.setAttribute('aria-label', bat ? 'Tắt nhạc' : 'Bật nhạc'); else b.textContent = bat ? 'Tắt nhạc' : 'Bật nhạc'; }
+};
+/* Có mã YouTube thì phát bài đó bằng trình phát chính thức; YouTube lỗi thì quay về hộp nhạc */
+let dangHat = false, yt = null, ytOk = false, ytHong = false, muon = false;
+const coYt = () => $('#yt') && !ytHong;
+const hong = () => { if (ytHong) return; ytHong = true; $('.bai6')?.remove(); if (muon) hopNhac(true); };
+const taoYt = () => {
+  yt = null; ytOk = false; if (!$('#yt')) return;
+  const lam = () => { if ($('#yt') && !yt) yt = new YT.Player('yt', { videoId: D.youtube, playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: D.youtube }, events: {
+    onReady: () => { ytOk = true; if (muon) yt.playVideo(); },
+    onStateChange: e => { if (e.data === 1) nutNhac(true); else if (e.data === 2 || e.data === 0) nutNhac(false); },
+    onError: hong } }); };
+  if (window.YT?.Player) return lam();
+  window.onYouTubeIframeAPIReady = lam;
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = hong; document.head.append(s);
+};
+const nhac = (bat, tuNut) => {
+  muon = bat;
+  if (!coYt()) return hopNhac(bat);
+  if (!ytOk) return;
+  if (!bat) return yt.pauseVideo();
+  yt.playVideo();
+  /* Điện thoại có thể chặn tự phát: đưa khách tới trình phát để chạm */
+  if (tuNut) setTimeout(() => { if (!dangHat) $('.bai6')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1500);
 };
 
 /* ---- Ảnh tải lỗi (mạng yếu) thì tự tải lại, tối đa 5 lần ---- */
@@ -206,7 +233,7 @@ const ve = (k, daMo) => {
   app.innerHTML = `<div class="nen"></div><div class="pg">${MAU[k].than()}</div><div class="bia">${MAU[k].bia()}</div>
     ${MAU[k].dock || '<nav class="dock"><button data-nhac>Bật nhạc</button><a href="#hoi-am" data-toi>Gửi lời chúc</a><a href="#mung" data-toi>Mừng cưới</a></nav>'}${D.mau === 0 ? '<a class="doi" href="#chon">Đổi mẫu</a>' : ''}`;
   if (daMo) document.body.classList.add('mo'); else document.body.classList.add('khoa');
-  scrollTo(0, 0); MAU[k].chay?.(); nhip(); loiChuc();
+  scrollTo(0, 0); MAU[k].chay?.(); taoYt(); nhip(); loiChuc();
   const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('cho'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.hien').forEach(e => { e.classList.add('cho'); io.observe(e); });
 };
@@ -248,7 +275,7 @@ app.addEventListener('click', async e => {
   else if (q('[data-xn]')) { $('.xn').showModal(); }
   else if (q('[data-dong]')) { $('.xn').close(); }
   else if (q('[data-dua]')) { $('#chuc').value = GOI_Y[goi++ % GOI_Y.length]; }
-  else if (q('[data-nhac]')) nhac(!hen);
+  else if (q('[data-nhac]')) nhac(!dangHat, true);
   else if (b = q('[data-toi]')) { e.preventDefault(); $(b.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); }
   else if (b = q('[data-so]')) { so = Math.min(20, Math.max(1, so + +b.dataset.so)); $('#so').textContent = so; }
   else if (b = q('[data-keo]')) { const k = $('.keo'); k.scrollBy({ left: b.dataset.keo * k.clientWidth * .74, behavior: 'smooth' }); }
