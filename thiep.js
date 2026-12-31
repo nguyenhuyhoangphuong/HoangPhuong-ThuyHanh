@@ -124,7 +124,6 @@ const MAU = [null, {
   bia: () => `<div class="m6c">${Array.from({ length: 9 }, (_, i) => `<b class="roi" style="left:${(i * 37 + 8) % 97}%;animation-delay:-${i * 2.3}s;animation-duration:${13 + i % 4 * 3}s;scale:${.7 + i % 3 * .25}"></b>`).join('')}<div class="to"><img class="h1" src="img/hoakho.webp" alt=""><img class="h2" src="img/hoakho.webp" alt=""><button class="tm" data-mo aria-label="Mở thiệp">${TIM}</button><p class="ten">${re}<br><small>&amp;</small><br>${dau}</p><p class="vach6">❦</p><p class="n">${NGAY} tháng ${THANG}, ${NAM}</p><p class="n">Thân mời${khach === 'Quý khách' ? '' : '<br>' + khach}</p><button class="nut" data-mo>Mở thiệp</button></div></div>`,
   than: () => `<section class="m6h"><img class="mo1" src="img/lamo.webp" alt=""><img class="pho" src="img/pho.webp" alt=""><p class="of">The Wedding Of</p><h1><span>${re}</span><i>&amp;</i><span>${dau}</span></h1>
     <div class="khung"><div class="pol"><div class="a"><img src="img/p13.webp" alt="${re} và ${dau}"></div></div><img class="bang" src="img/bang.webp" alt=""><img class="kho" src="img/hoakho.webp" alt=""><img class="dau" src="img/dau.webp" alt=""></div></section>
-  ${D.youtube && !trongClaude ? `<section class="bai6 hien"><h2>${esc(D.tenBai)}</h2><p>${esc(D.caSi)}</p><div class="khungyt"><div id="yt"></div></div></section>` : ''}
   <section class="giay6 hien"><img class="la1" src="img/canhla.webp" alt=""><img class="kho1" src="img/hoakho.webp" alt=""><h2>Thông tin lễ cưới</h2>
     <div class="hai"><div>${ongBa(D.nhaTrai)}<small>${esc(D.diaChi)}</small></div><div>${ongBa(D.nhaGai)}<small>${esc(D.diaChiNhaGai)}</small></div></div>
     <p class="tin">Trân trọng báo tin<br>lễ thành hôn của con chúng tôi</p><p class="ten">${re}</p><p class="vai">${esc(D.vaiChuRe)}</p><p class="va">&amp;</p><p class="ten">${dau}</p><p class="vai">${esc(D.vaiCoDau)}</p></section>
@@ -135,6 +134,7 @@ const MAU = [null, {
   <section class="map6 hien"><img class="pho" src="img/pho.webp" alt=""><h2>Tiệc cưới sẽ tổ chức tại</h2><p>${esc(D.diaChi)}</p>${trongClaude ? '' : `<iframe class="bando" title="Bản đồ" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(D.timBanDo || D.diaChi)}&output=embed"></iframe>`}<a class="cdg" href="${esc(maps)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"><path d="M21 3L3 10.500l7.500 3L13.500 21z"/></svg>Chỉ đường</a></section>
   <section class="so6 hien" id="hoi-am"><img class="mo3" src="img/lamo.webp" alt=""><div class="note"><h2>Sổ lưu bút</h2><form><input id="ten" name="ten" required maxlength="80" placeholder="Nhập tên*" aria-label="Tên của bạn" autocomplete="name"><textarea id="chuc" name="chuc" required maxlength="600" placeholder="Nhập lời chúc*" aria-label="Lời chúc"></textarea><div class="cuoi6"><button type="button" class="dua" data-dua aria-label="Gợi ý lời chúc" title="Gợi ý lời chúc"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L14 10M17 3v4M15 5h4M20 11v3M18.500 12.500h3M9 4v2M8 5h2"/></svg></button><button class="nut">Gửi lời chúc</button></div><p class="bao" role="status"></p></form><img class="la3" src="img/canhla.webp" alt=""></div><div class="loi"><p class="trong">Chưa có lời chúc nào. Hãy là người đầu tiên!</p></div></section>
   <p class="ket">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!</p>
+  ${D.soundcloud && !trongClaude ? `<div class="ghinhac"><iframe id="sc" title="Nhạc nền: ${esc(D.tenBai)}" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(D.soundcloud)}&color=%23796a60&inverse=false&auto_play=false&show_user=true&hide_related=true&show_comments=false"></iframe></div>` : ''}
   <dialog class="xn"><button class="x" data-dong aria-label="Đóng">×</button><h2>Xác nhận tham dự</h2><form><label>Tên của bạn<input id="ten2" name="ten" required maxlength="80" autocomplete="name"></label><fieldset class="chon" aria-label="Bạn có tham dự không?"><label><input type="radio" name="di" id="co" value="Tham dự" checked><span>Mình sẽ đến</span></label><label><input type="radio" name="di" id="khong" value="Vắng mặt"><span>Mình vắng mặt</span></label></fieldset><div class="so"><span>Số người, kể cả bạn</span><span><button type="button" data-so="-1" aria-label="Bớt một người">−</button><output id="so">1</output><button type="button" data-so="1" aria-label="Thêm một người">+</button></span></div><button class="nut">Gửi xác nhận</button><p class="bao" role="status"></p></form></dialog>`,
   chay: () => {
     const v = $('.vong'), A = [...v.children], N = A.length; let i = 0, x0 = null, keo = 0;
@@ -187,28 +187,30 @@ const hopNhac = bat => {
 const nutNhac = bat => {
   dangHat = bat; const b = $('[data-nhac]'); if (b) { b.classList.toggle('on', bat); if (b.matches('.song')) b.setAttribute('aria-label', bat ? 'Tắt nhạc' : 'Bật nhạc'); else b.textContent = bat ? 'Tắt nhạc' : 'Bật nhạc'; }
 };
-/* Có mã YouTube thì phát bài đó bằng trình phát chính thức; YouTube lỗi thì quay về hộp nhạc */
-let dangHat = false, yt = null, ytOk = false, ytHong = false, muon = false;
-const coYt = () => $('#yt') && !ytHong;
-const hong = () => { if (ytHong) return; ytHong = true; $('.bai6')?.remove(); if (muon) hopNhac(true); };
-const taoYt = () => {
-  yt = null; ytOk = false; if (!$('#yt')) return;
-  const lam = () => { if ($('#yt') && !yt) yt = new YT.Player('yt', { videoId: D.youtube, playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: D.youtube }, events: {
-    onReady: () => { ytOk = true; if (muon) yt.playVideo(); },
-    onStateChange: e => { if (e.data === 1) nutNhac(true); else if (e.data === 2 || e.data === 0) nutNhac(false); },
-    onError: hong } }); };
-  if (window.YT?.Player) return lam();
-  window.onYouTubeIframeAPIReady = lam;
-  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = hong; document.head.append(s);
+/* Có link SoundCloud thì phát bài đó bằng trình phát chính thức, chỉ có tiếng; lỗi thì quay về hộp nhạc */
+let dangHat = false, sc = null, scOk = false, scHong = false, muon = false;
+const hong = () => { if (scHong) return; scHong = true; $('.ghinhac')?.remove(); if (muon) hopNhac(true); };
+const taoNhac = () => {
+  sc = null; scOk = false; if (!$('#sc') || scHong) return;
+  const lam = () => {
+    const k = $('#sc'); if (!k || sc) return; sc = SC.Widget(k); const E = SC.Widget.Events;
+    sc.bind(E.READY, () => { if (scOk) return; scOk = true; sc.setVolume(70); if (muon) sc.play(); });
+    sc.bind(E.PLAY, () => { if (!muon) return sc.pause(); nutNhac(true); });
+    sc.bind(E.PAUSE, () => nutNhac(false));
+    sc.bind(E.FINISH, () => { sc.seekTo(0); if (muon) sc.play(); });
+    sc.bind(E.ERROR, hong);
+  };
+  if (window.SC?.Widget) return lam();
+  const s = document.createElement('script'); s.src = 'https://w.soundcloud.com/player/api.js'; s.onload = lam; s.onerror = hong; document.head.append(s);
 };
 const nhac = (bat, tuNut) => {
   muon = bat;
-  if (!coYt()) return hopNhac(bat);
-  if (!ytOk) return;
-  if (!bat) return yt.pauseVideo();
-  yt.playVideo();
+  if (!$('#sc') || scHong) return hopNhac(bat);
+  if (!scOk) { if (bat) setTimeout(() => { if (!scOk) hong(); }, 9000); return; }
+  if (!bat) return sc.pause();
+  sc.play();
   /* Điện thoại có thể chặn tự phát: đưa khách tới trình phát để chạm */
-  if (tuNut) setTimeout(() => { if (!dangHat) $('.bai6')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1500);
+  if (tuNut) setTimeout(() => { if (muon && !dangHat) $('.ghinhac')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 2500);
 };
 
 /* ---- Ảnh tải lỗi (mạng yếu) thì tự tải lại, tối đa 5 lần ---- */
@@ -233,7 +235,7 @@ const ve = (k, daMo) => {
   app.innerHTML = `<div class="nen"></div><div class="pg">${MAU[k].than()}</div><div class="bia">${MAU[k].bia()}</div>
     ${MAU[k].dock || '<nav class="dock"><button data-nhac>Bật nhạc</button><a href="#hoi-am" data-toi>Gửi lời chúc</a><a href="#mung" data-toi>Mừng cưới</a></nav>'}${D.mau === 0 ? '<a class="doi" href="#chon">Đổi mẫu</a>' : ''}`;
   if (daMo) document.body.classList.add('mo'); else document.body.classList.add('khoa');
-  scrollTo(0, 0); MAU[k].chay?.(); taoYt(); nhip(); loiChuc();
+  scrollTo(0, 0); MAU[k].chay?.(); taoNhac(); nhip(); loiChuc();
   const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('cho'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.hien').forEach(e => { e.classList.add('cho'); io.observe(e); });
 };
