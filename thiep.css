@@ -428,3 +428,6 @@ body:not(.mo) .song{visibility:hidden}
 /* ghi tên bài hát cuối trang */
 .ghinhac{width:min(79%,340px);margin:-14px auto 44px}
 .ghinhac iframe{display:block;width:100%;height:20px;border:0;border-radius:4px}
+
+.giay6 .ten+.va{margin:22px 0 -8px}
+@media(max-width:767px){.m6h+.giay6{padding-bottom:96px!important}.giay6 .kho1{width:44%;bottom:-44px}}

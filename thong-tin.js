@@ -3,8 +3,8 @@ window.THIEP = {
   mau: 6,                         // 1 đến 6: mẫu hiển thị cho khách. 0: hiện trang chọn mẫu
   chuRe: "Hoàng Phương",
   coDau: "Thuý Hạnh",
-  vaiChuRe: "Út Nam",
-  vaiCoDau: "Trưởng Nữ",
+  vaiChuRe: "",
+  vaiCoDau: "",
   ngay: "2027-01-17",             // năm-tháng-ngày
   thu: "Chủ nhật",
   amLich: "Tức ngày 10 tháng 12 năm Bính Ngọ",
