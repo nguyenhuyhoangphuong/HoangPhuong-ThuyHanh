@@ -16,8 +16,8 @@ window.THIEP = {
   banDo: "",                      // link ghim Google Maps, nếu có thì nút Chỉ đường dùng link này
   nhaTrai: ["Mẹ: Lê Thị Lan"],
   nhaGai: ["Bố: Thăng Văn Tư", "Mẹ: Tạ Thị Lương"],
-  soundcloud: "https://soundcloud.com/alexwaarren/ordinary", // link bài hát SoundCloud làm nhạc nền. Trống: nhạc hộp
-  tenBai: "Ordinary",
+  soundcloud: "https://soundcloud.com/alexwaarren/ordinary-wedding-version", // link bài hát SoundCloud làm nhạc nền. Trống: nhạc hộp
+  tenBai: "Ordinary (Wedding Version)",
   mungCuoi: { nganHang: "", soTaiKhoan: "", chuTaiKhoan: "", anhQR: "" }, // anhQR: ví dụ "img/qr.png"
   noiNhan: ""                     // link Google Apps Script nhận xác nhận và lời chúc
 };
