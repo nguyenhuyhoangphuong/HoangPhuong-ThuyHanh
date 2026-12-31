@@ -260,10 +260,11 @@ let cuon = 0;
 const dungCuon = () => { clearTimeout(cuon); cancelAnimationFrame(cuon); cuon = 0; };
 for (const x of ['pointerdown', 'wheel', 'touchstart', 'keydown']) addEventListener(x, dungCuon, { passive: true, capture: true });
 const tuCuon = () => { if (giam) return; dungCuon(); cuon = setTimeout(() => { let y = scrollY, c = performance.now(); const b = t => { y += (t - c) * .048; c = t; scrollTo(0, y); if (y < document.documentElement.scrollHeight - innerHeight && n === 6) cuon = requestAnimationFrame(b); else cuon = 0; }; cuon = requestAnimationFrame(b); }, 3500); };
+const BEN = D.tenLe ? 'Nhà gái' : 'Nhà trai';
 const loiChuc = async () => {
   if (!D.noiNhan) return;
   try {
-    const ds = await (await fetch(D.noiNhan)).json(), o = $('.loi'); if (!o || !ds.length) return;
+    const ds = await (await fetch(`${D.noiNhan}?ben=${encodeURIComponent(BEN)}`)).json(), o = $('.loi'); if (!o || !ds.length) return;
     o.replaceChildren(...ds.slice(-30).reverse().map(x => { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = x.ten + ': '; p.append(b, String(x.chuc)); return p; }));
   } catch { }
 };
@@ -294,8 +295,8 @@ app.addEventListener('submit', async e => {
   if (!D.noiNhan) { bao.textContent = 'Đây là bản xem thử, lời nhắn chưa được gửi đi.'; return; }
   nut.disabled = true; bao.textContent = 'Đang gửi…';
   try {
-    const r = await fetch(D.noiNhan, { method: 'POST', body: JSON.stringify({ ten: v('[name=ten]'), thamDu: v('[name=di]:checked'), soNguoi: $('output', f) ? so : '', chuc: v('[name=chuc]') }) });
-    if (!r.ok) throw 0;
+    const r = await fetch(D.noiNhan, { method: 'POST', body: JSON.stringify({ ben: BEN, ten: v('[name=ten]'), thamDu: v('[name=di]:checked'), soNguoi: !$('output', f) ? '' : v('[name=di]:checked') === 'Vắng mặt' ? 0 : so, chuc: v('[name=chuc]') }) });
+    if (!r.ok || !(await r.json()).ok) throw 0;
     f.reset(); if ($('output', f)) { so = 1; $('#so').textContent = 1; } bao.textContent = 'Đã gửi. Cảm ơn bạn nhiều!'; loiChuc();
   } catch { bao.textContent = 'Chưa gửi được. Bạn kiểm tra mạng rồi thử lại nhé.'; }
   nut.disabled = false;

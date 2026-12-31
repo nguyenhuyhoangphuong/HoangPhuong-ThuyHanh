@@ -19,5 +19,5 @@ window.THIEP = {
   soundcloud: "https://soundcloud.com/alexwaarren/ordinary-wedding-version", // link bài hát SoundCloud làm nhạc nền. Trống: nhạc hộp
   tenBai: "Ordinary (Wedding Version)",
   mungCuoi: { nganHang: "", soTaiKhoan: "", chuTaiKhoan: "", anhQR: "" }, // anhQR: ví dụ "img/qr.png"
-  noiNhan: ""                     // link Google Apps Script nhận xác nhận và lời chúc
+  noiNhan: "https://script.google.com/macros/s/AKfycbxJmILUL0DJV_W8-ok72V8QOI-Ezd5UyRqp3DmWD1RRfO13OkEGgEHY9n_-4DnLmksn/exec"                     // link Google Apps Script nhận xác nhận và lời chúc
 };
